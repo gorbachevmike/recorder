@@ -1,32 +1,30 @@
-import js from "@eslint/js";
-import eslintConfigPrettier from "eslint-config-prettier";
-import turboPlugin from "eslint-plugin-turbo";
+import globals from 'globals';
+import pluginJs from "@eslint/js";
+import turbo from "eslint-plugin-turbo";
 import tseslint from "typescript-eslint";
-import onlyWarn from "eslint-plugin-only-warn";
+import prettierPlugin from 'eslint-plugin-prettier/recommended'
 
-/**
- * A shared ESLint configuration for the repository.
- *
- * @type {import("eslint").Linter.Config[]}
- * */
-export const config = [
-  js.configs.recommended,
-  eslintConfigPrettier,
+export default [
+  {
+    ignores: ['node_modules', 'dist'],
+  },
+  {
+    languageOptions: {
+      globals: globals.node, 
+      parser: tseslint.parser, 
+      parserOptions: {
+        project: true,
+      },
+    },
+  },
+  turbo.configs['flat/recommended'],
+  pluginJs.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    plugins: {
-      turbo: turboPlugin,
-    },
     rules: {
-      "turbo/no-undeclared-env-vars": "warn",
-    },
+      "@typescript-eslint/prefer-readonly-parameter-types": "off",
+      "@typescript-eslint/no-explicit-any": "warn"
+    }
   },
-  {
-    plugins: {
-      onlyWarn,
-    },
-  },
-  {
-    ignores: ["dist/**"],
-  },
+  prettierPlugin
 ];

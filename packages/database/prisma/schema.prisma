@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PeerConnection {
+  id    Int     @id @default(autoincrement())
+  peerId String @unique
+  PeerFiles PeerFiles[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+}
+
+model PeerFiles {
+  id Int @id @default(autoincrement())
+  file String
+  peerConnection PeerConnection @relation(fields: [peerConnectionId], references: [id])
+  peerConnectionId Int
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+}
